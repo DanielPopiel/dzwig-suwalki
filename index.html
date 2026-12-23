@@ -15,7 +15,7 @@
 <meta property="og:title" content="Dźwig Suwałki – wynajem dźwigu 35 t i 70 t z operatorem | Popiel">
 <meta property="og:description" content="Wynajem dźwigu w Suwałkach: Liebherr 35 t i 70 t z operatorem, firma rodzinna od 2000 r. Montaż, łodzie, domki, pomoc drogowa. Wycena od ręki po telefonie: 604 079 734.">
 <meta property="og:url" content="https://www.dzwigsuwalki.pl/">
-<meta property="og:image" content="https://www.dzwigsuwalki.pl/assets/img/hero.jpg">
+<meta property="og:image" content="https://www.dzwigsuwalki.pl/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
@@ -23,7 +23,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261223">
+<noscript><style>#gallery .is-extra{display:block}.gallery-more{display:none}</style></noscript>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -276,6 +277,7 @@
  ]
 }
 </script>
+<link rel="preload" as="image" href="/assets/video/hero-start.jpg" fetchpriority="high">
 </head>
 <body>
 
@@ -288,9 +290,9 @@
     </a>
 
     <nav class="main-nav" id="mainNav" aria-label="Menu główne">
-      <a href="#o-firmie">O firmie</a>
-      <a href="#sprzet">Park dźwigowy</a>
       <a href="#uslugi">Usługi</a>
+      <a href="#sprzet">Park dźwigowy</a>
+      <a href="#o-firmie">O firmie</a>
       <a href="#galeria">Realizacje</a>
       <a href="#obszar">Obszar działania</a>
       <a href="#faq">FAQ</a>
@@ -315,7 +317,14 @@
 <!-- ===== HERO ===== -->
 <section class="hero">
   <div class="hero-bg">
-    <img src="assets/img/hero.jpg" alt="Dźwig samojezdny Liebherr w Suwałkach podczas montażu konstrukcji stalowej" loading="eager" fetchpriority="high">
+    <video id="heroFilm" autoplay muted loop playsinline preload="auto" poster="/assets/video/hero-start.jpg" width="1920" height="1080" role="img" aria-label="Żółty dźwig samojezdny Liebherr przy silosach przemysłowych, widok z góry">
+      <source src="/assets/video/hero-m.mp4" type="video/mp4" media="(max-width: 760px)">
+      <source src="/assets/video/hero.mp4" type="video/mp4">
+    </video>
+    <script>/* bez filmu, gdy ktoś ogranicza animacje albo oszczędza dane: zostaje pierwszy kadr */
+      (function(){var v=document.getElementById("heroFilm"),c=navigator.connection;
+      if(matchMedia("(prefers-reduced-motion: reduce)").matches||(c&&c.saveData)){v.removeAttribute("autoplay");v.preload="none";v.pause();return;}
+      if("IntersectionObserver" in window)new IntersectionObserver(function(e){if(e[e.length-1].isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();}).observe(v);})();</script>
     <div class="hero-overlay"></div>
   </div>
   <div class="container hero-content">
@@ -327,7 +336,102 @@
       <a href="#galeria" class="btn btn-ghost">Zobacz realizacje</a>
     </div>
   </div>
-  <a href="#o-firmie" class="scroll-down" aria-label="Przewiń niżej"><span></span></a>
+  <a href="#uslugi" class="scroll-down" aria-label="Przewiń niżej"><span></span></a>
+</section>
+
+<!-- ===== OPINIE ===== -->
+<section class="reviews-band">
+  <div class="container reviews-inner">
+    <div class="reviews-score">
+      <span class="reviews-num">4,9</span>
+      <span class="reviews-stars" aria-hidden="true">★★★★★</span>
+      <span class="reviews-label">średnia ocen w Google</span>
+    </div>
+    <p class="reviews-quote">Klienci chwalą szybki dojazd, fachowych operatorów i uczciwe ceny. <span>Opinie z naszej wizytówki Google</span></p>
+    <div class="reviews-cta">
+      <a href="https://www.google.com/maps/place/?q=place_id:ChIJlbcXDkkC4UYRkicDk2VpRoY" target="_blank" rel="noopener" class="btn btn-ghost">Przeczytaj opinie</a>
+      <a href="https://search.google.com/local/writereview?placeid=ChIJlbcXDkkC4UYRkicDk2VpRoY" target="_blank" rel="noopener" class="btn btn-primary">Wystaw opinię</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== USŁUGI ===== -->
+<section class="section" id="uslugi">
+  <div class="container">
+    <p class="section-kicker">Co robimy</p>
+    <h2 class="section-title">Usługi dźwigowe w Suwałkach</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h11v4H3zM5 13 18 3v5M18 8a1.8 1.8 0 1 1-1.8 1.8"/><circle cx="6" cy="19" r="2"/><circle cx="11" cy="19" r="2"/></svg></div>
+        <h3>Wynajem dźwigów i żurawi</h3>
+        <p>Wynajem dźwigu samojezdnego 35 t lub 70 t wraz z obsługą operatorską w Suwałkach i regionie.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6v8l-2 3H6l-2-3zM14 7h6v8l-2 3h-2l-2-3zM4 7l3-3 3 3M14 7l3-3 3 3M3 21h18"/></svg></div>
+        <h3><a href="/montaz-silosow-konstrukcji/">Montaż konstrukcji przemysłowych</a></h3>
+        <p>Montaż i przeładunek silosów, zbiorników, estakad i konstrukcji stalowych.</p>
+        <a class="service-more" href="/montaz-silosow-konstrukcji/">Więcej →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12v8h14v-8M3 13l9-7 9 7M10 20v-5h4v5M12 6V2"/></svg></div>
+        <h3><a href="/przenoszenie-domkow-modulowych/">Przenoszenie domków i modułów</a></h3>
+        <p>Transport i posadowienie domków całorocznych, modułów oraz kontenerów.</p>
+        <a class="service-more" href="/przenoszenie-domkow-modulowych/">Więcej →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13h20l-3 5H6zM6 13V8h6l4 5M9 8V5M3 21h18"/></svg></div>
+        <h3><a href="/transport-lodzi-jachtow/">Łodzie i jachty</a></h3>
+        <p>Podnoszenie, transport oraz wodowanie łodzi i jachtów motorowych.</p>
+        <a class="service-more" href="/transport-lodzi-jachtow/">Więcej →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h5l4 4v3h-9"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg></div>
+        <h3><a href="/pomoc-drogowa-dzwig/">Pomoc drogowa</a></h3>
+        <p>Stawianie i wyciąganie przewróconych lub uwięzionych pojazdów oraz maszyn.</p>
+        <a class="service-more" href="/pomoc-drogowa-dzwig/">Więcej →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v8H4zM12 11v10M8 21h8M8 7h8"/></svg></div>
+        <h3>Reklamy i konstrukcje wysokie</h3>
+        <p>Montaż masztów, szyldów wielkoformatowych i innych konstrukcji na wysokości.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4v9l-8 5-8-5V7zM4 7l8 4 8-4M12 11v10"/></svg></div>
+        <h3>Przeładunek materiałów</h3>
+        <p>Rozładunek i przeładunek materiałów budowlanych oraz maszyn na placach i w magazynach.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 19 2-8 5-6 6 2 5 7v5zM10 5l2 6-7 4M12 11l9 3"/></svg></div>
+        <h3><a href="/przenoszenie-domkow-modulowych/">Prace ogrodowe i krajobrazowe</a></h3>
+        <p>Transport i ustawianie głazów oraz elementów dekoracyjnych w ogrodach i na działkach.</p>
+        <a class="service-more" href="/przenoszenie-domkow-modulowych/">Więcej →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PARK DŹWIGOWY ===== -->
+<section class="section section-dark" id="sprzet">
+  <div class="container">
+    <p class="section-kicker">Sprzęt</p>
+    <h2 class="section-title">Park dźwigowy</h2>
+    <div class="fleet-grid">
+      <div class="fleet-card">
+        <div class="fleet-img"><img src="/assets/img/webp/fleet-35t.webp" loading="lazy" alt="Dźwig Liebherr 35 ton podczas pracy na budowie"></div>
+        <div class="fleet-info">
+          <h3>Liebherr <span>35 t</span></h3>
+          <p>Dźwig samojezdny Liebherr LTM 1035 o udźwigu maksymalnym 35 ton — sprawdza się przy pracach budowlanych, montażu mniejszych konstrukcji, przeładunku materiałów i typowych pracach na działkach prywatnych i placach budowy. Mobilny i szybki w dojeździe.</p>
+        </div>
+      </div>
+      <div class="fleet-card">
+        <div class="fleet-img"><img src="/assets/img/webp/g13.webp" loading="lazy" alt="Dźwig Liebherr 70 ton przy montażu stalowej konstrukcji"></div>
+        <div class="fleet-info">
+          <h3>Liebherr <span>70 t</span></h3>
+          <p>Dźwig samojezdny Liebherr LTM 1070 o udźwigu maksymalnym 70 ton — wykorzystywany przy zadaniach wymagających większego zasięgu i siły: montaż konstrukcji przemysłowych, silosów, dużych elementów prefabrykowanych, modułów oraz przenoszenie obiektów o znacznej masie.</p>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ===== O FIRMIE ===== -->
@@ -350,128 +454,6 @@
   </div>
 </section>
 
-<!-- ===== HISTORIA FIRMY ===== -->
-<section class="section section-dark" id="historia">
-  <div class="container">
-    <p class="section-kicker">Nasza historia</p>
-    <h2 class="section-title">Wiele lat doświadczenia w tym fachu</h2>
-    <p class="section-lead">Działamy od 2000 roku. Nasze archiwalne zdjęcia sięgają 2011 roku i pokazują, że przez te lata korzystaliśmy z różnych dźwigów oraz realizowaliśmy bardzo różnorodne zlecenia — od pomocy drogowej, przez prace budowlane, po naprawdę nietypowe akcje.</p>
-    <div class="gallery historia-gallery" id="historiaGallery">
-      <figure class="gallery-item" data-group="historia">
-        <img src="assets/img/historia/historia-01.jpg" alt="Akcja ratunkowa w trudnych, zimowych warunkach" loading="lazy" width="1500" height="1125">
-        <figcaption>Akcja ratunkowa w trudnych, zimowych warunkach <span class="tag">2011 rok</span></figcaption>
-      </figure>
-      <figure class="gallery-item" data-group="historia">
-        <img src="assets/img/historia/historia-02.jpg" alt="Zabezpieczanie miejsca zdarzenia podczas pomocy drogowej" loading="lazy" width="1500" height="1000">
-        <figcaption>Zabezpieczanie miejsca zdarzenia podczas pomocy drogowej <span class="tag">2012 rok</span></figcaption>
-      </figure>
-      <figure class="gallery-item" data-group="historia">
-        <img src="assets/img/historia/historia-03.jpg" alt="Postawienie przewróconej naczepy w zimowych warunkach" loading="lazy" width="1500" height="1000">
-        <figcaption>Postawienie przewróconej naczepy w zimowych warunkach <span class="tag">2012 rok</span></figcaption>
-      </figure>
-      <figure class="gallery-item" data-group="historia">
-        <img src="assets/img/historia/historia-04.jpg" alt="Montaż pomnika rakiety – jedno z bardziej nietypowych zleceń" loading="lazy" width="960" height="720">
-        <figcaption>Montaż pomnika rakiety – jedno z bardziej nietypowych zleceń <span class="tag">2013 rok</span></figcaption>
-      </figure>
-      <figure class="gallery-item" data-group="historia">
-        <img src="assets/img/historia/historia-05.jpg" alt="Prace dźwigowe na budowie" loading="lazy" width="1500" height="1125">
-        <figcaption>Prace dźwigowe na budowie <span class="tag">2018 rok</span></figcaption>
-      </figure>
-      <figure class="gallery-item" data-group="historia">
-        <img src="assets/img/historia/historia-06.jpg" alt="Praca przy zabytkowej kamienicy" loading="lazy" width="1500" height="710">
-        <figcaption>Praca przy zabytkowej kamienicy <span class="tag">2020 rok</span></figcaption>
-      </figure>
-      <figure class="gallery-item" data-group="historia">
-        <img src="assets/img/historia/historia-07.jpg" alt="Prace na wysokości przy elewacji budynku" loading="lazy" width="1500" height="710">
-        <figcaption>Prace na wysokości przy elewacji budynku <span class="tag">2020 rok</span></figcaption>
-      </figure>
-      <figure class="gallery-item" data-group="historia">
-        <img src="assets/img/historia/historia-08.jpg" alt="Nasz dźwig podczas pracy w terenie" loading="lazy" width="710" height="1500">
-        <figcaption>Nasz dźwig podczas pracy w terenie <span class="tag">2020 rok</span></figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- ===== PARK DŹWIGOWY ===== -->
-<section class="section section-dark" id="sprzet">
-  <div class="container">
-    <p class="section-kicker">Sprzęt</p>
-    <h2 class="section-title">Park dźwigowy</h2>
-    <div class="fleet-grid">
-      <div class="fleet-card">
-        <div class="fleet-img"><img src="assets/img/galeria/fleet-35t.jpg" loading="lazy" alt="Dźwig Liebherr 35 ton podczas pracy na budowie"></div>
-        <div class="fleet-info">
-          <h3>Liebherr <span>35 t</span></h3>
-          <p>Dźwig samojezdny Liebherr LTM 1035 o udźwigu maksymalnym 35 ton — sprawdza się przy pracach budowlanych, montażu mniejszych konstrukcji, przeładunku materiałów i typowych pracach na działkach prywatnych i placach budowy. Mobilny i szybki w dojeździe.</p>
-        </div>
-      </div>
-      <div class="fleet-card">
-        <div class="fleet-img"><img src="assets/img/galeria/galeria-13.jpg" loading="lazy" alt="Dźwig Liebherr 70 ton przy montażu zbiorników przemysłowych"></div>
-        <div class="fleet-info">
-          <h3>Liebherr <span>70 t</span></h3>
-          <p>Dźwig samojezdny Liebherr LTM 1070 o udźwigu maksymalnym 70 ton — wykorzystywany przy zadaniach wymagających większego zasięgu i siły: montaż konstrukcji przemysłowych, silosów, dużych elementów prefabrykowanych, modułów oraz przenoszenie obiektów o znacznej masie.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== USŁUGI ===== -->
-<section class="section" id="uslugi">
-  <div class="container">
-    <p class="section-kicker">Co robimy</p>
-    <h2 class="section-title">Usługi dźwigowe w Suwałkach</h2>
-    <div class="services-grid">
-      <div class="service-card">
-        <div class="service-icon">🏗️</div>
-        <h3>Wynajem dźwigów i żurawi</h3>
-        <p>Wynajem dźwigu samojezdnego 35 t lub 70 t wraz z obsługą operatorską w Suwałkach i regionie.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">🏭</div>
-        <h3><a href="/montaz-silosow-konstrukcji/">Montaż konstrukcji przemysłowych</a></h3>
-        <p>Montaż i przeładunek silosów, zbiorników, estakad i konstrukcji stalowych.</p>
-        <a class="service-more" href="/montaz-silosow-konstrukcji/">Więcej →</a>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">🏠</div>
-        <h3><a href="/przenoszenie-domkow-modulowych/">Przenoszenie domków i modułów</a></h3>
-        <p>Transport i posadowienie domków całorocznych, modułów oraz kontenerów.</p>
-        <a class="service-more" href="/przenoszenie-domkow-modulowych/">Więcej →</a>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">⛵</div>
-        <h3><a href="/transport-lodzi-jachtow/">Łodzie i jachty</a></h3>
-        <p>Podnoszenie, transport oraz wodowanie łodzi i jachtów motorowych.</p>
-        <a class="service-more" href="/transport-lodzi-jachtow/">Więcej →</a>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">🚛</div>
-        <h3><a href="/pomoc-drogowa-dzwig/">Pomoc drogowa</a></h3>
-        <p>Stawianie i wyciąganie przewróconych lub uwięzionych pojazdów oraz maszyn.</p>
-        <a class="service-more" href="/pomoc-drogowa-dzwig/">Więcej →</a>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">📐</div>
-        <h3>Reklamy i konstrukcje wysokie</h3>
-        <p>Montaż masztów, szyldów wielkoformatowych i innych konstrukcji na wysokości.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">📦</div>
-        <h3>Przeładunek materiałów</h3>
-        <p>Rozładunek i przeładunek materiałów budowlanych oraz maszyn na placach i w magazynach.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">🪨</div>
-        <h3><a href="/przenoszenie-domkow-modulowych/">Prace ogrodowe i krajobrazowe</a></h3>
-        <p>Transport i ustawianie głazów oraz elementów dekoracyjnych w ogrodach i na działkach.</p>
-        <a class="service-more" href="/przenoszenie-domkow-modulowych/">Więcej →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ===== GALERIA ===== -->
 <section class="section section-dark" id="galeria">
   <div class="container">
@@ -488,191 +470,172 @@
     </div>
 
     <div class="gallery" id="gallery">
-      <figure class="gallery-item" data-category="lodzie" data-index="0">
-        <img src="assets/img/galeria/galeria-01.jpg" alt="Transport jachtu motorowego nad jeziorem" loading="lazy" width="1500" height="675">
-        <figcaption>Transport jachtu motorowego nad jeziorem <span class="tag">| Łodzie i jachty |</span></figcaption>
+      <figure class="gallery-item" data-category="lodzie" data-full="/assets/img/webp/g32.webp">
+        <img src="/assets/img/webp/g32-s.webp" alt="Załadunek łodzi motorowej nad jeziorem" loading="lazy" width="1500" height="675">
+        <figcaption>Załadunek łodzi motorowej nad jeziorem <span class="tag">Łodzie i jachty</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="lodzie" data-index="1">
-        <img src="assets/img/galeria/galeria-02.jpg" alt="Przygotowanie do wodowania łodzi" loading="lazy" width="1500" height="675">
-        <figcaption>Przygotowanie do wodowania łodzi <span class="tag">| Łodzie i jachty |</span></figcaption>
+      <figure class="gallery-item" data-category="przemysl" data-full="/assets/img/webp/g26.webp">
+        <img src="/assets/img/webp/g26-s.webp" alt="Transport domku modułowego" loading="lazy" width="1500" height="674">
+        <figcaption>Transport domku modułowego <span class="tag">Przemysł i budowa</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="drogowa" data-index="2">
-        <img src="assets/img/galeria/galeria-03.jpg" alt="Akcja ratunkowa – stawianie przewróconej ciężarówki" loading="lazy" width="1500" height="675">
-        <figcaption>Akcja ratunkowa – stawianie przewróconej ciężarówki <span class="tag">| Pomoc drogowa |</span></figcaption>
+      <figure class="gallery-item" data-category="drogowa" data-full="/assets/img/webp/g03.webp">
+        <img src="/assets/img/webp/g03-s.webp" alt="Akcja ratunkowa – stawianie przewróconej ciężarówki" loading="lazy" width="1500" height="675">
+        <figcaption>Akcja ratunkowa – stawianie przewróconej ciężarówki <span class="tag">Pomoc drogowa</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="drogowa" data-index="3">
-        <img src="assets/img/galeria/galeria-04.jpg" alt="Wyciąganie pojazdu z poboczem przy wsparciu koparki" loading="lazy" width="1500" height="675">
-        <figcaption>Wyciąganie pojazdu z poboczem przy wsparciu koparki <span class="tag">| Pomoc drogowa |</span></figcaption>
+      <figure class="gallery-item" data-category="przemysl" data-full="/assets/img/webp/g13.webp">
+        <img src="/assets/img/webp/g13-s.webp" alt="Montaż stalowego elementu konstrukcji przy stacji" loading="lazy" width="1600" height="719">
+        <figcaption>Montaż stalowego elementu konstrukcji przy stacji <span class="tag">Przemysł i budowa</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="lodzie" data-index="4">
-        <img src="assets/img/galeria/galeria-05.jpg" alt="Przeładunek kadłuba jachtu aluminiowego" loading="lazy" width="1500" height="676">
-        <figcaption>Przeładunek kadłuba jachtu aluminiowego <span class="tag">| Łodzie i jachty |</span></figcaption>
+      <figure class="gallery-item" data-category="przemysl" data-full="/assets/img/webp/g30.webp">
+        <img src="/assets/img/webp/g30-s.webp" alt="Montaż wielkoformatowego szyldu reklamowego" loading="lazy" width="674" height="1500">
+        <figcaption>Montaż wielkoformatowego szyldu reklamowego <span class="tag">Przemysł i budowa</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="zycie" data-index="5">
-        <img src="assets/img/galeria/galeria-06.jpg" alt="Praca o zachodzie słońca" loading="lazy" width="1500" height="675">
-        <figcaption>Praca o zachodzie słońca <span class="tag">| Z życia firmy |</span></figcaption>
+      <figure class="gallery-item" data-category="przemysl" data-full="/assets/img/webp/g10.webp">
+        <img src="/assets/img/webp/g10-s.webp" alt="Montaż stalowej konstrukcji estakady" loading="lazy" width="1500" height="675">
+        <figcaption>Montaż stalowej konstrukcji estakady <span class="tag">Przemysł i budowa</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="przemysl" data-index="6">
-        <img src="assets/img/galeria/galeria-07.jpg" alt="Dostawa materiałów budowlanych" loading="lazy" width="1500" height="675">
-        <figcaption>Dostawa materiałów budowlanych <span class="tag">| Przemysł i budowa |</span></figcaption>
+      <figure class="gallery-item" data-category="lodzie" data-full="/assets/img/webp/g05.webp">
+        <img src="/assets/img/webp/g05-s.webp" alt="Przeładunek kadłuba jachtu aluminiowego" loading="lazy" width="1500" height="676">
+        <figcaption>Przeładunek kadłuba jachtu aluminiowego <span class="tag">Łodzie i jachty</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="drogowa" data-index="7">
-        <img src="assets/img/galeria/galeria-08.jpg" alt="Postawienie przewróconego ciągnika" loading="lazy" width="1500" height="675">
-        <figcaption>Postawienie przewróconego ciągnika <span class="tag">| Pomoc drogowa |</span></figcaption>
+      <figure class="gallery-item" data-category="zycie" data-full="/assets/img/webp/g11.webp">
+        <img src="/assets/img/webp/g11-s.webp" alt="Załoga w komplecie – nasz pies Bery na służbie" loading="lazy" width="1500" height="675">
+        <figcaption>Załoga w komplecie – nasz pies Bery na służbie <span class="tag">Z życia firmy</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="przemysl" data-index="8">
-        <img src="assets/img/galeria/galeria-09.jpg" alt="Montaż silosów przemysłowych" loading="lazy" width="1500" height="675">
-        <figcaption>Montaż silosów przemysłowych <span class="tag">| Przemysł i budowa |</span></figcaption>
+      <figure class="gallery-item" data-category="lodzie" data-full="/assets/img/webp/g01.webp">
+        <img src="/assets/img/webp/g01-s.webp" alt="Transport jachtu motorowego nad jeziorem" loading="lazy" width="1500" height="675">
+        <figcaption>Transport jachtu motorowego nad jeziorem <span class="tag">Łodzie i jachty</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="przemysl" data-index="9">
-        <img src="assets/img/galeria/galeria-10.jpg" alt="Montaż stalowej konstrukcji estakady" loading="lazy" width="1500" height="675">
-        <figcaption>Montaż stalowej konstrukcji estakady <span class="tag">| Przemysł i budowa |</span></figcaption>
+      <figure class="gallery-item" data-category="przemysl" data-full="/assets/img/webp/g14.webp">
+        <img src="/assets/img/webp/g14-s.webp" alt="Precyzyjne ustawienie silosu" loading="lazy" width="1500" height="674">
+        <figcaption>Precyzyjne ustawienie silosu <span class="tag">Przemysł i budowa</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="zycie" data-index="10">
-        <img src="assets/img/galeria/galeria-11.jpg" alt="Załoga w komplecie – nasz pies Bery na służbie" loading="lazy" width="1500" height="675">
-        <figcaption>Załoga w komplecie – nasz pies Bery na służbie <span class="tag">| Z życia firmy |</span></figcaption>
+      <figure class="gallery-item" data-category="przemysl" data-full="/assets/img/webp/g22.webp">
+        <img src="/assets/img/webp/g22-s.webp" alt="Głaz przygotowany do ustawienia" loading="lazy" width="1500" height="682">
+        <figcaption>Głaz przygotowany do ustawienia <span class="tag">Przemysł i budowa</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="zycie" data-index="11">
-        <img src="assets/img/galeria/galeria-12.jpg" alt="Wysięgnik dźwigu na tle nieba" loading="lazy" width="675" height="1500">
-        <figcaption>Wysięgnik dźwigu na tle nieba <span class="tag">| Z życia firmy |</span></figcaption>
+      <figure class="gallery-item" data-category="przemysl" data-full="/assets/img/webp/g19.webp">
+        <img src="/assets/img/webp/g19-s.webp" alt="Montaż silosu przy hali produkcyjnej" loading="lazy" width="1500" height="1125">
+        <figcaption>Montaż silosu przy hali produkcyjnej <span class="tag">Przemysł i budowa</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="przemysl" data-index="12">
-        <img src="assets/img/galeria/galeria-13.jpg" alt="Montaż zbiorników przemysłowych" loading="lazy" width="1500" height="674">
-        <figcaption>Montaż zbiorników przemysłowych <span class="tag">| Przemysł i budowa |</span></figcaption>
+      <figure class="gallery-item is-hidden is-extra" data-category="drogowa" data-full="/assets/img/webp/g08.webp">
+        <img src="/assets/img/webp/g08-s.webp" alt="Postawienie przewróconego ciągnika" loading="lazy" width="1500" height="675">
+        <figcaption>Postawienie przewróconego ciągnika <span class="tag">Pomoc drogowa</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="przemysl" data-index="13">
-        <img src="assets/img/galeria/galeria-14.jpg" alt="Precyzyjne ustawienie silosu" loading="lazy" width="1500" height="674">
-        <figcaption>Precyzyjne ustawienie silosu <span class="tag">| Przemysł i budowa |</span></figcaption>
+      <figure class="gallery-item is-hidden is-extra" data-category="lodzie" data-full="/assets/img/webp/g02.webp">
+        <img src="/assets/img/webp/g02-s.webp" alt="Przygotowanie do wodowania łodzi" loading="lazy" width="1500" height="675">
+        <figcaption>Przygotowanie do wodowania łodzi <span class="tag">Łodzie i jachty</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="przemysl" data-index="14">
-        <img src="assets/img/galeria/galeria-15.jpg" alt="Montaż elementu konstrukcji przy stacji" loading="lazy" width="1500" height="674">
-        <figcaption>Montaż elementu konstrukcji przy stacji <span class="tag">| Przemysł i budowa |</span></figcaption>
+      <figure class="gallery-item is-hidden is-extra" data-category="drogowa" data-full="/assets/img/webp/g04.webp">
+        <img src="/assets/img/webp/g04-s.webp" alt="Wyciąganie pojazdu z pobocza przy wsparciu koparki" loading="lazy" width="1500" height="675">
+        <figcaption>Wyciąganie pojazdu z pobocza przy wsparciu koparki <span class="tag">Pomoc drogowa</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="przemysl" data-index="15">
-        <img src="assets/img/galeria/galeria-16.jpg" alt="Przeładunek maszyny przemysłowej" loading="lazy" width="1500" height="674">
-        <figcaption>Przeładunek maszyny przemysłowej <span class="tag">| Przemysł i budowa |</span></figcaption>
+      <figure class="gallery-item is-hidden is-extra" data-category="zycie" data-full="/assets/img/webp/g06.webp">
+        <img src="/assets/img/webp/g06-s.webp" alt="Praca o zachodzie słońca" loading="lazy" width="1500" height="675">
+        <figcaption>Praca o zachodzie słońca <span class="tag">Z życia firmy</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="przemysl" data-index="16">
-        <img src="assets/img/galeria/galeria-17.jpg" alt="Montaż silosów na terenie zakładu" loading="lazy" width="1500" height="682">
-        <figcaption>Montaż silosów na terenie zakładu <span class="tag">| Przemysł i budowa |</span></figcaption>
+      <figure class="gallery-item is-hidden is-extra" data-category="zycie" data-full="/assets/img/webp/g07.webp">
+        <img src="/assets/img/webp/g07-s.webp" alt="Oba nasze dźwigi na placu w bazie" loading="lazy" width="1500" height="675">
+        <figcaption>Oba nasze dźwigi na placu w bazie <span class="tag">Z życia firmy</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="przemysl" data-index="17">
-        <img src="assets/img/galeria/galeria-18.jpg" alt="Praca w ograniczonej przestrzeni magazynu" loading="lazy" width="1500" height="682">
-        <figcaption>Praca w ograniczonej przestrzeni magazynu <span class="tag">| Przemysł i budowa |</span></figcaption>
+      <figure class="gallery-item is-hidden is-extra" data-category="przemysl" data-full="/assets/img/webp/g09.webp">
+        <img src="/assets/img/webp/g09-s.webp" alt="Montaż silosów przemysłowych" loading="lazy" width="1500" height="675">
+        <figcaption>Montaż silosów przemysłowych <span class="tag">Przemysł i budowa</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="przemysl" data-index="18">
-        <img src="assets/img/galeria/galeria-19.jpg" alt="Montaż silosu przy hali produkcyjnej" loading="lazy" width="1500" height="1125">
-        <figcaption>Montaż silosu przy hali produkcyjnej <span class="tag">| Przemysł i budowa |</span></figcaption>
+      <figure class="gallery-item is-hidden is-extra" data-category="zycie" data-full="/assets/img/webp/g12.webp">
+        <img src="/assets/img/webp/g12-s.webp" alt="Wysięgnik dźwigu na tle nieba" loading="lazy" width="675" height="1500">
+        <figcaption>Wysięgnik dźwigu na tle nieba <span class="tag">Z życia firmy</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="przemysl" data-index="19">
-        <img src="assets/img/galeria/galeria-20.jpg" alt="Dostawa i montaż zbiornika" loading="lazy" width="1125" height="1500">
-        <figcaption>Dostawa i montaż zbiornika <span class="tag">| Przemysł i budowa |</span></figcaption>
+      <figure class="gallery-item is-hidden is-extra" data-category="przemysl" data-full="/assets/img/webp/g16.webp">
+        <img src="/assets/img/webp/g16-s.webp" alt="Przeładunek maszyny przemysłowej" loading="lazy" width="1500" height="674">
+        <figcaption>Przeładunek maszyny przemysłowej <span class="tag">Przemysł i budowa</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="przemysl" data-index="20">
-        <img src="assets/img/galeria/galeria-21.jpg" alt="Transport głazu ozdobnego" loading="lazy" width="1500" height="674">
-        <figcaption>Transport głazu ozdobnego <span class="tag">| Przemysł i budowa |</span></figcaption>
+      <figure class="gallery-item is-hidden is-extra" data-category="przemysl" data-full="/assets/img/webp/g17.webp">
+        <img src="/assets/img/webp/g17-s.webp" alt="Montaż silosów na terenie zakładu" loading="lazy" width="1500" height="682">
+        <figcaption>Montaż silosów na terenie zakładu <span class="tag">Przemysł i budowa</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="przemysl" data-index="21">
-        <img src="assets/img/galeria/galeria-22.jpg" alt="Głaz przygotowany do ustawienia" loading="lazy" width="1500" height="682">
-        <figcaption>Głaz przygotowany do ustawienia <span class="tag">| Przemysł i budowa |</span></figcaption>
+      <figure class="gallery-item is-hidden is-extra" data-category="przemysl" data-full="/assets/img/webp/g18.webp">
+        <img src="/assets/img/webp/g18-s.webp" alt="Praca w ograniczonej przestrzeni magazynu" loading="lazy" width="1500" height="682">
+        <figcaption>Praca w ograniczonej przestrzeni magazynu <span class="tag">Przemysł i budowa</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="przemysl" data-index="22">
-        <img src="assets/img/galeria/galeria-23.jpg" alt="Przeładunek maszyny budowlanej" loading="lazy" width="1500" height="682">
-        <figcaption>Przeładunek maszyny budowlanej <span class="tag">| Przemysł i budowa |</span></figcaption>
+      <figure class="gallery-item is-hidden is-extra" data-category="przemysl" data-full="/assets/img/webp/g20.webp">
+        <img src="/assets/img/webp/g20-s.webp" alt="Dostawa i montaż zbiornika" loading="lazy" width="1125" height="1500">
+        <figcaption>Dostawa i montaż zbiornika <span class="tag">Przemysł i budowa</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="przemysl" data-index="23">
-        <img src="assets/img/galeria/galeria-24.jpg" alt="Osadzanie głazu w docelowym miejscu" loading="lazy" width="1500" height="674">
-        <figcaption>Osadzanie głazu w docelowym miejscu <span class="tag">| Przemysł i budowa |</span></figcaption>
+      <figure class="gallery-item is-hidden is-extra" data-category="przemysl" data-full="/assets/img/webp/g21.webp">
+        <img src="/assets/img/webp/g21-s.webp" alt="Transport głazu ozdobnego" loading="lazy" width="1500" height="674">
+        <figcaption>Transport głazu ozdobnego <span class="tag">Przemysł i budowa</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="przemysl" data-index="24">
-        <img src="assets/img/galeria/galeria-25.jpg" alt="Przeniesienie domku całorocznego" loading="lazy" width="674" height="1500">
-        <figcaption>Przeniesienie domku całorocznego <span class="tag">| Przemysł i budowa |</span></figcaption>
+      <figure class="gallery-item is-hidden is-extra" data-category="przemysl" data-full="/assets/img/webp/g23.webp">
+        <img src="/assets/img/webp/g23-s.webp" alt="Przeładunek maszyny budowlanej" loading="lazy" width="1500" height="682">
+        <figcaption>Przeładunek maszyny budowlanej <span class="tag">Przemysł i budowa</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="przemysl" data-index="25">
-        <img src="assets/img/galeria/galeria-26.jpg" alt="Transport domku modułowego" loading="lazy" width="1500" height="674">
-        <figcaption>Transport domku modułowego <span class="tag">| Przemysł i budowa |</span></figcaption>
+      <figure class="gallery-item is-hidden is-extra" data-category="przemysl" data-full="/assets/img/webp/g24.webp">
+        <img src="/assets/img/webp/g24-s.webp" alt="Osadzanie głazu w docelowym miejscu" loading="lazy" width="1500" height="674">
+        <figcaption>Osadzanie głazu w docelowym miejscu <span class="tag">Przemysł i budowa</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="przemysl" data-index="26">
-        <img src="assets/img/galeria/galeria-27.jpg" alt="Przeniesienie modułu budynku" loading="lazy" width="1500" height="675">
-        <figcaption>Przeniesienie modułu budynku <span class="tag">| Przemysł i budowa |</span></figcaption>
+      <figure class="gallery-item is-hidden is-extra" data-category="przemysl" data-full="/assets/img/webp/g25.webp">
+        <img src="/assets/img/webp/g25-s.webp" alt="Przeniesienie domku całorocznego" loading="lazy" width="674" height="1500">
+        <figcaption>Przeniesienie domku całorocznego <span class="tag">Przemysł i budowa</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="przemysl" data-index="27">
-        <img src="assets/img/galeria/galeria-28.jpg" alt="Wsparcie przy pracach drogowych" loading="lazy" width="1500" height="682">
-        <figcaption>Wsparcie przy pracach drogowych <span class="tag">| Przemysł i budowa |</span></figcaption>
+      <figure class="gallery-item is-hidden is-extra" data-category="przemysl" data-full="/assets/img/webp/g27.webp">
+        <img src="/assets/img/webp/g27-s.webp" alt="Przeniesienie modułu budynku" loading="lazy" width="1500" height="675">
+        <figcaption>Przeniesienie modułu budynku <span class="tag">Przemysł i budowa</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="przemysl" data-index="28">
-        <img src="assets/img/galeria/galeria-29.jpg" alt="Przeładunek maszyny drogowej" loading="lazy" width="674" height="1500">
-        <figcaption>Przeładunek maszyny drogowej <span class="tag">| Przemysł i budowa |</span></figcaption>
+      <figure class="gallery-item is-hidden is-extra" data-category="przemysl" data-full="/assets/img/webp/g28.webp">
+        <img src="/assets/img/webp/g28-s.webp" alt="Wsparcie przy pracach drogowych" loading="lazy" width="1500" height="682">
+        <figcaption>Wsparcie przy pracach drogowych <span class="tag">Przemysł i budowa</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="przemysl" data-index="29">
-        <img src="assets/img/galeria/galeria-30.jpg" alt="Montaż wielkoformatowego szyldu reklamowego" loading="lazy" width="674" height="1500">
-        <figcaption>Montaż wielkoformatowego szyldu reklamowego <span class="tag">| Przemysł i budowa |</span></figcaption>
+      <figure class="gallery-item is-hidden is-extra" data-category="przemysl" data-full="/assets/img/webp/g29.webp">
+        <img src="/assets/img/webp/g29-s.webp" alt="Przeładunek maszyny drogowej" loading="lazy" width="674" height="1500">
+        <figcaption>Przeładunek maszyny drogowej <span class="tag">Przemysł i budowa</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="zycie" data-index="30">
-        <img src="assets/img/galeria/galeria-31.jpg" alt="Bery, nasz czworonożny członek zespołu, w akcji" loading="lazy" width="674" height="1500">
-        <figcaption>Bery, nasz czworonożny członek zespołu, w akcji <span class="tag">| Z życia firmy |</span></figcaption>
+      <figure class="gallery-item is-hidden is-extra" data-category="zycie" data-full="/assets/img/webp/g31.webp">
+        <img src="/assets/img/webp/g31-s.webp" alt="Bery, nasz czworonożny członek zespołu, w akcji" loading="lazy" width="674" height="1500">
+        <figcaption>Bery, nasz czworonożny członek zespołu, w akcji <span class="tag">Z życia firmy</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="lodzie" data-index="31">
-        <img src="assets/img/galeria/galeria-32.jpg" alt="Załadunek łodzi motorowej nad jeziorem" loading="lazy" width="1500" height="675">
-        <figcaption>Załadunek łodzi motorowej nad jeziorem <span class="tag">| Łodzie i jachty |</span></figcaption>
+      <figure class="gallery-item is-hidden is-extra" data-category="drogowa" data-full="/assets/img/webp/g33.webp">
+        <img src="/assets/img/webp/g33-s.webp" alt="Pomoc drogowa przy przewozie uszkodzonej maszyny" loading="lazy" width="675" height="1500">
+        <figcaption>Pomoc drogowa przy przewozie uszkodzonej maszyny <span class="tag">Pomoc drogowa</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="drogowa" data-index="32">
-        <img src="assets/img/galeria/galeria-33.jpg" alt="Pomoc drogowa przy przewozie uszkodzonej maszyny" loading="lazy" width="675" height="1500">
-        <figcaption>Pomoc drogowa przy przewozie uszkodzonej maszyny <span class="tag">| Pomoc drogowa |</span></figcaption>
+      <figure class="gallery-item is-hidden is-extra" data-category="zycie" data-full="/assets/img/webp/g34.webp">
+        <img src="/assets/img/webp/g34-s.webp" alt="Bery na posterunku przy pracy dźwigu" loading="lazy" width="1500" height="674">
+        <figcaption>Bery na posterunku przy pracy dźwigu <span class="tag">Z życia firmy</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="zycie" data-index="33">
-        <img src="assets/img/galeria/galeria-34.jpg" alt="Bery na posterunku przy pracy dźwigu" loading="lazy" width="1500" height="674">
-        <figcaption>Bery na posterunku przy pracy dźwigu <span class="tag">| Z życia firmy |</span></figcaption>
+      <figure class="gallery-item is-hidden is-extra" data-category="przemysl" data-full="/assets/img/webp/g35.webp">
+        <img src="/assets/img/webp/g35-s.webp" alt="Przeładunek maszyny przemysłowej w starej hali produkcyjnej" loading="lazy" width="1500" height="675">
+        <figcaption>Przeładunek maszyny przemysłowej w starej hali produkcyjnej <span class="tag">Przemysł i budowa</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="przemysl" data-index="34">
-        <img src="assets/img/galeria/galeria-35.jpg" alt="Przeładunek maszyny przemysłowej w starej hali produkcyjnej" loading="lazy" width="1500" height="675">
-        <figcaption>Przeładunek maszyny przemysłowej w starej hali produkcyjnej <span class="tag">| Przemysł i budowa |</span></figcaption>
+      <figure class="gallery-item is-hidden is-extra" data-category="przemysl" data-full="/assets/img/webp/g36.webp">
+        <img src="/assets/img/webp/g36-s.webp" alt="Dostawa kontenera technicznego na terenie zakładu" loading="lazy" width="1500" height="675">
+        <figcaption>Dostawa kontenera technicznego na terenie zakładu <span class="tag">Przemysł i budowa</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="przemysl" data-index="35">
-        <img src="assets/img/galeria/galeria-36.jpg" alt="Dostawa kontenera technicznego na terenie zakładu" loading="lazy" width="1500" height="675">
-        <figcaption>Dostawa kontenera technicznego na terenie zakładu <span class="tag">| Przemysł i budowa |</span></figcaption>
+      <figure class="gallery-item is-hidden is-extra" data-category="przemysl" data-full="/assets/img/webp/g37.webp">
+        <img src="/assets/img/webp/g37-s.webp" alt="Montaż wysokiej konstrukcji przemysłowej przy hali" loading="lazy" width="1500" height="675">
+        <figcaption>Montaż wysokiej konstrukcji przemysłowej przy hali <span class="tag">Przemysł i budowa</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="przemysl" data-index="36">
-        <img src="assets/img/galeria/galeria-37.jpg" alt="Montaż wysokiego komina przemysłowego" loading="lazy" width="1500" height="675">
-        <figcaption>Montaż wysokiego komina przemysłowego <span class="tag">| Przemysł i budowa |</span></figcaption>
+      <figure class="gallery-item is-hidden is-extra" data-category="zycie" data-full="/assets/img/webp/g38.webp">
+        <img src="/assets/img/webp/g38-s.webp" alt="Bery w okularach ochronnych, gotowy do akcji" loading="lazy" width="675" height="1500">
+        <figcaption>Bery w okularach ochronnych, gotowy do akcji <span class="tag">Z życia firmy</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="zycie" data-index="37">
-        <img src="assets/img/galeria/galeria-38.jpg" alt="Bery w okularach ochronnych, gotowy do akcji" loading="lazy" width="675" height="1500">
-        <figcaption>Bery w okularach ochronnych, gotowy do akcji <span class="tag">| Z życia firmy |</span></figcaption>
+      <figure class="gallery-item is-hidden is-extra" data-category="przemysl" data-full="/assets/img/webp/g39.webp">
+        <img src="/assets/img/webp/g39-s.webp" alt="Praca przy zbiornikach i konstrukcji zakładu" loading="lazy" width="1500" height="675">
+        <figcaption>Praca przy zbiornikach i konstrukcji zakładu <span class="tag">Przemysł i budowa</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="przemysl" data-index="38">
-        <img src="assets/img/galeria/galeria-39.jpg" alt="Widok z kabiny operatora podczas przeładunku" loading="lazy" width="1500" height="675">
-        <figcaption>Widok z kabiny operatora podczas przeładunku <span class="tag">| Przemysł i budowa |</span></figcaption>
+      <figure class="gallery-item is-hidden is-extra" data-category="przemysl" data-full="/assets/img/webp/g40.webp">
+        <img src="/assets/img/webp/g40-s.webp" alt="Prace przy silosach na terenie zakładu" loading="lazy" width="1500" height="683">
+        <figcaption>Prace przy silosach na terenie zakładu <span class="tag">Przemysł i budowa</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="przemysl" data-index="39">
-        <img src="assets/img/galeria/galeria-40.jpg" alt="Transport kamiennej płyty pamiątkowej" loading="lazy" width="1500" height="683">
-        <figcaption>Transport kamiennej płyty pamiątkowej <span class="tag">| Przemysł i budowa |</span></figcaption>
+      <figure class="gallery-item is-hidden is-extra" data-category="przemysl" data-full="/assets/img/webp/g41.webp">
+        <img src="/assets/img/webp/g41-s.webp" alt="Montaż wiązarów dachowych przy budowie hali" loading="lazy" width="1500" height="675">
+        <figcaption>Montaż wiązarów dachowych przy budowie hali <span class="tag">Przemysł i budowa</span></figcaption>
       </figure>
-      <figure class="gallery-item" data-category="przemysl" data-index="40">
-        <img src="assets/img/galeria/galeria-41.jpg" alt="Montaż wiązarów dachowych przy budowie hali" loading="lazy" width="1500" height="675">
-        <figcaption>Montaż wiązarów dachowych przy budowie hali <span class="tag">| Przemysł i budowa |</span></figcaption>
-      </figure>
-      <figure class="gallery-item" data-category="zycie" data-index="41">
-        <img src="assets/img/galeria/galeria-42.jpg" alt="Pełne wysunięcie wysięgnika na tle nieba" loading="lazy" width="675" height="1500">
-        <figcaption>Pełne wysunięcie wysięgnika na tle nieba <span class="tag">| Z życia firmy |</span></figcaption>
+      <figure class="gallery-item is-hidden is-extra" data-category="zycie" data-full="/assets/img/webp/g42.webp">
+        <img src="/assets/img/webp/g42-s.webp" alt="Pełne wysunięcie wysięgnika na tle nieba" loading="lazy" width="675" height="1500">
+        <figcaption>Pełne wysunięcie wysięgnika na tle nieba <span class="tag">Z życia firmy</span></figcaption>
       </figure>
     </div>
-  </div>
-</section>
-
-<!-- ===== OPINIE ===== -->
-<section class="reviews-band">
-  <div class="container reviews-inner">
-    <div class="reviews-score">
-      <span class="reviews-num">4,9</span>
-      <span class="reviews-stars" aria-hidden="true">★★★★★</span>
-      <span class="reviews-label">średnia ocen w Google</span>
-    </div>
-    <p class="reviews-quote">Klienci chwalą szybki dojazd, fachowych operatorów i uczciwe ceny. <span>Opinie z naszej wizytówki Google</span></p>
-    <div class="reviews-cta">
-      <a href="https://www.google.com/maps/place/?q=place_id:ChIJlbcXDkkC4UYRkicDk2VpRoY" target="_blank" rel="noopener" class="btn btn-ghost">Przeczytaj opinie</a>
-      <a href="https://search.google.com/local/writereview?placeid=ChIJlbcXDkkC4UYRkicDk2VpRoY" target="_blank" rel="noopener" class="btn btn-primary">Wystaw opinię</a>
-    </div>
+    <div class="gallery-more"><button type="button" class="btn btn-ghost" id="galleryMore">Pokaż wszystkie zdjęcia (41)</button></div>
   </div>
 </section>
 
@@ -689,6 +652,49 @@
       <a class="area-card" href="/dzwig-olecko/"><b class="area-km">50 km</b><strong>Dźwig Olecko</strong><span>odległość od bazy (ok.)</span></a>
     </div>
     <p class="area-list"><strong>Powiat suwalski:</strong> Suwałki, Bakałarzewo, Filipów, Jeleniewo, Przerośl, Raczki, Rutka-Tartak, Szypliszki, Wiżajny. <strong>Dalej:</strong> Augustów, Sejny, Puńsk, Krasnopol, Giby, Olecko, Gołdap i całe województwo podlaskie.</p>
+  </div>
+</section>
+
+<!-- ===== HISTORIA FIRMY ===== -->
+<section class="section section-dark" id="historia">
+  <div class="container">
+    <p class="section-kicker">Nasza historia</p>
+    <h2 class="section-title">Wiele lat doświadczenia w tym fachu</h2>
+    <p class="section-lead">Działamy od 2000 roku. Nasze archiwalne zdjęcia sięgają 2011 roku i pokazują, że przez te lata korzystaliśmy z różnych dźwigów oraz realizowaliśmy bardzo różnorodne zlecenia — od pomocy drogowej, przez prace budowlane, po naprawdę nietypowe akcje.</p>
+    <div class="gallery historia-gallery" id="historiaGallery">
+      <figure class="gallery-item" data-group="historia" data-full="/assets/img/webp/h01.webp">
+        <img src="/assets/img/webp/h01-s.webp" alt="Akcja ratunkowa w trudnych, zimowych warunkach" loading="lazy" width="1500" height="1125">
+        <figcaption>Akcja ratunkowa w trudnych, zimowych warunkach <span class="tag">2011 rok</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-group="historia" data-full="/assets/img/webp/h02.webp">
+        <img src="/assets/img/webp/h02-s.webp" alt="Zabezpieczanie miejsca zdarzenia podczas pomocy drogowej" loading="lazy" width="1500" height="1000">
+        <figcaption>Zabezpieczanie miejsca zdarzenia podczas pomocy drogowej <span class="tag">2012 rok</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-group="historia" data-full="/assets/img/webp/h03.webp">
+        <img src="/assets/img/webp/h03-s.webp" alt="Postawienie przewróconej naczepy w zimowych warunkach" loading="lazy" width="1500" height="1000">
+        <figcaption>Postawienie przewróconej naczepy w zimowych warunkach <span class="tag">2012 rok</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-group="historia" data-full="/assets/img/webp/h04.webp">
+        <img src="/assets/img/webp/h04-s.webp" alt="Montaż pomnika rakiety – jedno z bardziej nietypowych zleceń" loading="lazy" width="960" height="720">
+        <figcaption>Montaż pomnika rakiety – jedno z bardziej nietypowych zleceń <span class="tag">2013 rok</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-group="historia" data-full="/assets/img/webp/h05.webp">
+        <img src="/assets/img/webp/h05-s.webp" alt="Prace dźwigowe na budowie" loading="lazy" width="1500" height="1125">
+        <figcaption>Prace dźwigowe na budowie <span class="tag">2018 rok</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-group="historia" data-full="/assets/img/webp/h06.webp">
+        <img src="/assets/img/webp/h06-s.webp" alt="Praca przy zabytkowej kamienicy" loading="lazy" width="1500" height="710">
+        <figcaption>Praca przy zabytkowej kamienicy <span class="tag">2020 rok</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-group="historia" data-full="/assets/img/webp/h07.webp">
+        <img src="/assets/img/webp/h07-s.webp" alt="Prace na wysokości przy elewacji budynku" loading="lazy" width="1500" height="710">
+        <figcaption>Prace na wysokości przy elewacji budynku <span class="tag">2020 rok</span></figcaption>
+      </figure>
+      <figure class="gallery-item" data-group="historia" data-full="/assets/img/webp/h08.webp">
+        <img src="/assets/img/webp/h08-s.webp" alt="Nasz dźwig podczas pracy w terenie" loading="lazy" width="710" height="1500">
+        <figcaption>Nasz dźwig podczas pracy w terenie <span class="tag">2020 rok</span></figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -756,19 +762,19 @@
     <div class="contact-grid">
       <div class="contact-info">
         <a href="tel:604079734" class="contact-row">
-          <div class="contact-icon">📞</div>
+          <div class="contact-icon"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></div>
           <div><strong>Telefon</strong>604 079 734</div>
         </a>
         <a href="mailto:dzwigandrzej@gmail.com" class="contact-row">
-          <div class="contact-icon">✉️</div>
+          <div class="contact-icon"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></div>
           <div><strong>E-mail</strong>dzwigandrzej@gmail.com</div>
         </a>
         <div class="contact-row contact-row-static">
-          <div class="contact-icon">📍</div>
+          <div class="contact-icon"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12A7 7 0 0 0 5 9c0 5.800 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/></svg></div>
           <div><strong>Adres</strong><address class="inline-address">Krzywólka 24A, 16-400 Suwałki</address></div>
         </div>
         <div class="contact-row contact-row-static">
-          <div class="contact-icon">🗺️</div>
+          <div class="contact-icon"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg></div>
           <div><strong>Obszar działania</strong>Suwałki, Augustów, Sejny, Olecko i województwo podlaskie</div>
         </div>
         <a href="https://www.google.com/maps/place/?q=place_id:ChIJlbcXDkkC4UYRkicDk2VpRoY" target="_blank" rel="noopener" class="btn btn-primary btn-maps">Zobacz na mapie Google</a>
@@ -827,6 +833,8 @@
   </div>
 </footer>
 
+<a class="call-bar" href="tel:604079734"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Zadzwoń: 604 079 734</a>
+
 <!-- ===== LIGHTBOX ===== -->
 <div class="lightbox" id="lightbox">
   <button class="lightbox-close" id="lightboxClose" aria-label="Zamknij">&times;</button>
@@ -836,8 +844,8 @@
   <p class="lightbox-caption" id="lightboxCaption"></p>
 </div>
 
-<script src="assets/js/script.js"></script>
-<script src="assets/js/zadzwon.js" defer></script>
+<script src="/assets/js/script.js?v=20261223"></script>
+<script src="/assets/js/zadzwon.js?v=20261223" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fddacf4df7df45ee987b731ebe9402af"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

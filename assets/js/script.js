@@ -23,6 +23,15 @@
   var portfolioItems = document.querySelectorAll("#gallery .gallery-item");
   var galleryItemsAll = document.querySelectorAll(".gallery-item");
 
+  /* Na start 12 zdjęć, reszta po kliknięciu */
+  var allShown = false;
+  var moreBtn = document.getElementById("galleryMore");
+  if (moreBtn) moreBtn.addEventListener("click", function () {
+    allShown = true;
+    moreBtn.hidden = true;
+    portfolioItems.forEach(function (item) { item.classList.remove("is-hidden"); });
+  });
+
   filterBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
       filterBtns.forEach(function (b) { b.classList.remove("active"); });
@@ -31,9 +40,12 @@
       var filter = btn.getAttribute("data-filter");
 
       portfolioItems.forEach(function (item) {
-        var show = filter === "all" || item.getAttribute("data-category") === filter;
+        var show = filter === "all"
+          ? allShown || !item.classList.contains("is-extra")
+          : item.getAttribute("data-category") === filter;
         item.classList.toggle("is-hidden", !show);
       });
+      if (moreBtn) moreBtn.hidden = allShown || filter !== "all";
     });
   });
 
@@ -70,7 +82,7 @@
     if (!item) return;
     var img = item.querySelector("img");
     var captionEl = item.querySelector("figcaption");
-    lightboxImg.src = img.src;
+    lightboxImg.src = item.getAttribute("data-full") || img.src;
     lightboxImg.alt = img.alt;
     lightboxCaption.textContent = captionEl ? captionEl.textContent.replace(/\s+/g, " ").trim() : "";
   }
@@ -146,6 +158,16 @@
     window.addEventListener("scroll", function () {
       header.classList.toggle("scrolled", window.scrollY > 40);
     });
+  }
+
+  /* ---------- Pasek „Zadzwoń” na telefonie: dopiero pod górnym zdjęciem ---------- */
+  var hero = document.querySelector(".hero");
+  var callBar = document.querySelector(".call-bar");
+  if (hero && callBar && "IntersectionObserver" in window) {
+    callBar.classList.add("call-bar-off");
+    new IntersectionObserver(function (e) {
+      callBar.classList.toggle("call-bar-off", e[0].isIntersecting);
+    }, { rootMargin: "-90px 0px 0px 0px" }).observe(hero);
   }
 
   /* ---------- Footer year ---------- */
